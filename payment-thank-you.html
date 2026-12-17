@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script src="/app-feel.js"></script>
+<title>Payment received | Kipkoech Ngetich</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--navy2:#12305A;--blue:#1E4FD8;--gold:#C09A4B;--ink:#0F172A;--muted:#475569;--bg:#F6F8FB;--line:#E2E8F0;--head:"Manrope",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--ink);line-height:1.6;min-height:100vh;display:grid;place-items:center;padding:calc(24px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
+a{text-decoration:none;color:inherit}
+.card{background:#fff;border-radius:18px;border-top:5px solid var(--gold);padding:40px 32px;max-width:540px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.head{text-align:center;margin-bottom:24px}
+.tick{width:80px;height:80px;margin:0 auto 18px;border-radius:50%;background:#ECFDF5;display:grid;place-items:center}
+.tick svg{width:42px;height:42px}
+.tick path{stroke:#059669;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .6s .25s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.tick path{animation:none;stroke-dashoffset:0}}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(1.6rem,5vw,2rem);color:var(--navy);line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
+.lead{color:var(--muted);font-size:.94rem}
+.amount{font-family:var(--head);font-weight:800;font-size:2.2rem;color:var(--navy);margin:18px 0 4px;text-align:center}
+.paid{text-align:center;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#059669;margin-bottom:20px}
+.receipt{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:22px}
+.receipt div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:.88rem}
+.receipt div:last-child{border-bottom:0}
+.receipt dt{color:#64748B;font-weight:600}
+.receipt dd{color:var(--navy);font-weight:600;word-break:break-word}
+h2{font-family:var(--head);font-size:1rem;color:var(--navy);margin-bottom:10px}
+.steps{list-style:none;display:grid;gap:10px;margin-bottom:22px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:.88rem;color:var(--muted)}
+.steps span{flex-shrink:0;width:26px;height:26px;border-radius:6px;background:var(--navy);color:#E6C98A;display:grid;place-items:center;font-size:.72rem;font-weight:700}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 12px;border-radius:8px;font-weight:700;font-size:.88rem;border:1.5px solid transparent;cursor:pointer;font-family:inherit;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:#25D366;color:#fff;grid-column:1/-1}
+.btn-pri{background:var(--navy);color:#fff}
+.btn-out{background:#fff;color:var(--navy);border-color:var(--navy)}
+.note{margin-top:18px;font-size:.74rem;color:#64748B;text-align:center}
+.empty{display:none;text-align:center}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:420px){.receipt div{grid-template-columns:1fr;gap:2px}.btns{grid-template-columns:1fr}}
+@media print{body{background:#fff;padding:0}.card{box-shadow:none;border-top:0}.btns,.note,.steps,h2{display:none}}
+</style>
+</head>
+<body>
+<main class="card">
+
+<section id="done">
+<div class="head">
+<div class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+<h1>Payment received. Thank you!</h1>
+<p class="lead">Your payment went through Paystack. A receipt is on its way to your email.</p>
+</div>
+
+<div class="amount" id="amt">KES 0</div>
+<div class="paid">Paid via Paystack</div>
+
+<dl class="receipt">
+<div><dt>Reference</dt><dd id="r-ref">-</dd></div>
+<div id="row-svc"><dt>For</dt><dd id="r-svc">-</dd></div>
+<div><dt>Date</dt><dd id="r-date">-</dd></div>
+<div><dt>Paid to</dt><dd>Kipkoech Ngetich, Digital &amp; Business Solutions</dd></div>
+</dl>
+
+<h2>What happens next</h2>
+<ul class="steps">
+<li><span>1</span>Paystack emails you an official receipt.</li>
+<li><span>2</span>I confirm your payment against the reference above.</li>
+<li><span>3</span>I contact you on phone or WhatsApp to continue or deliver the work.</li>
+</ul>
+
+<div class="btns">
+<a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener">Send my reference on WhatsApp</a>
+<button class="btn btn-out" type="button" id="copy">Copy reference</button>
+<button class="btn btn-out" type="button" id="print">Save / print receipt</button>
+<a class="btn btn-pri" href="/" style="grid-column:1/-1">Back to site</a>
+</div>
+<p class="note">Your Paystack email receipt is your official proof of payment. Please keep your reference. Need help? <a href="mailto:kipkoechngetich20@gmail.com" style="color:var(--blue);font-weight:600">kipkoechngetich20@gmail.com</a></p>
+</section>
+
+<section class="empty" id="empty">
+<h1>No payment found</h1>
+<p class="lead" style="margin:10px 0 22px">This page shows your receipt after you pay. If you have not paid yet, you can do it securely below.</p>
+<a class="btn btn-pri" href="/pay.html" style="width:100%">Go to payment page</a>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var ref = (q.get("ref") || "").replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 60);
+  if (!ref) { document.getElementById("done").style.display = "none"; document.getElementById("empty").style.display = "block"; return; }
+
+  var amt = parseInt((q.get("amt") || "").replace(/\D/g, ""), 10) || 0;
+  var svc = (q.get("svc") || "").replace(/[<>]/g, "").slice(0, 80);
+  var when = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Nairobi", dateStyle: "medium", timeStyle: "short" }).format(new Date()) + " EAT";
+
+  document.getElementById("amt").textContent = amt ? "KES " + amt.toLocaleString("en-KE") : "Payment received";
+  document.getElementById("r-ref").textContent = ref;
+  document.getElementById("r-date").textContent = when;
+  if (svc) document.getElementById("r-svc").textContent = svc; else document.getElementById("row-svc").style.display = "none";
+
+  var msg = "Hello Kipkoech, I have just paid on Ngetich.com." + (amt ? " Amount: KES " + amt.toLocaleString("en-KE") + "." : "") + (svc ? " For: " + svc + "." : "") + " My payment reference is " + ref + ".";
+  document.getElementById("wa").href = "https://wa.me/254714502501?text=" + encodeURIComponent(msg);
+
+  document.getElementById("copy").addEventListener("click", function(){
+    var b = this;
+    function ok(){ b.textContent = "Copied"; setTimeout(function(){ b.textContent = "Copy reference"; }, 1800); }
+    if (navigator.clipboard) navigator.clipboard.writeText(ref).then(ok).catch(function(){});
+  });
+  document.getElementById("print").addEventListener("click", function(){ window.print(); });
+})();
+</script>
+</body>
+</html>
