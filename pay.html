@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script src="/app-feel.js"></script>
+<title>Pay Kipkoech Ngetich | Secure Online Payment</title>
+<meta name="description" content="Pay for websites, SEO, IT support, Excel work and tender services securely with M-Pesa, card or bank via Paystack.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#0B1F3A">
+<link rel="canonical" href="https://www.ngetich.com/pay.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--navy2:#12305A;--blue:#1E4FD8;--gold:#C09A4B;--ink:#0F172A;--muted:#475569;--bg:#F6F8FB;--line:#E2E8F0;--ok:#059669;--err:#B91C1C;--head:"Manrope",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;min-height:100vh}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--head);color:var(--navy);line-height:1.2;letter-spacing:-.02em}
+header{background:#fff;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{width:min(1100px,92%);margin:auto;min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:600;color:var(--navy)}
+.logo b{font-weight:800}
+.mark{width:38px;height:38px;border-radius:8px;background:var(--navy);color:#E6C98A;display:grid;place-items:center;font-weight:800;font-size:.82rem;border-bottom:3px solid var(--gold)}
+.back{font-size:.85rem;font-weight:600;color:var(--blue)}
+main{width:min(1100px,92%);margin:48px auto 64px;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.intro h1{font-size:clamp(1.9rem,4vw,2.7rem);font-weight:800;margin-bottom:14px}
+.intro>p{color:var(--muted);margin-bottom:26px;max-width:460px}
+.methods{display:grid;gap:10px;margin-bottom:26px}
+.method{background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:14px 16px}
+.method strong{display:block;font-family:var(--head);color:var(--navy);font-size:.95rem}
+.method span{font-size:.84rem;color:var(--muted)}
+.assure{font-size:.82rem;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.assure strong{color:var(--navy)}
+.card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:14px;padding:34px;box-shadow:0 10px 30px rgba(11,31,58,.06)}
+.card h2{font-size:1.3rem;margin-bottom:4px}
+.card>p{color:var(--muted);font-size:.88rem;margin-bottom:22px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{margin-bottom:16px}
+label{display:block;font-size:.76rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;min-height:48px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:12px 14px;font:inherit;font-size:16px;outline:none}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(30,79,216,.14)}
+.amount{position:relative}
+.amount span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--navy);font-size:.9rem;pointer-events:none}
+.amount input{padding-left:52px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:36px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:600;font-size:.8rem;cursor:pointer}
+.chip:hover,.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pay{width:100%;min-height:52px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;font-size:1rem;cursor:pointer;transition:background .2s}
+.pay:hover{background:var(--blue)}
+.pay:disabled{opacity:.6;cursor:wait}
+.note{margin-top:14px;font-size:.76rem;color:var(--muted)}
+.status{display:none;margin-top:16px;padding:14px 16px;border-radius:8px;font-size:.88rem;border-left:4px solid}
+.status.show{display:block}
+.status.ok{background:#ECFDF5;border-color:var(--ok);color:#065F46}
+.status.err{background:#FEF2F2;border-color:var(--err);color:var(--err)}
+.status.info{background:#EFF6FF;border-color:var(--blue);color:#1E3A8A}
+.alt{display:none;margin-top:12px;text-align:center;font-size:.85rem}
+.alt.show{display:block}
+.alt a{color:var(--blue);font-weight:600}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:860px){main{grid-template-columns:1fr;margin-top:32px}.card{padding:24px}}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="bar"><a href="/" class="logo"><span class="mark">KN</span><span><b>Kipkoech</b> Ngetich</span></a><a href="/" class="back">&larr; Back to site</a></div></header>
+
+<main>
+<section class="intro">
+<h1>Pay for your project securely.</h1>
+<p>Use this page to pay a deposit, settle an invoice or pay for a one-off task. You will get a Paystack receipt by email straight after paying.</p>
+<div class="methods">
+<div class="method"><strong>M-Pesa</strong><span>Pay from your phone with an STK prompt.</span></div>
+<div class="method"><strong>Debit or credit card</strong><span>Visa and Mastercard.</span></div>
+<div class="method"><strong>Bank transfer</strong><span>Pay from your bank app where available.</span></div>
+</div>
+<p class="assure"><strong>Your card and M-Pesa details never touch this site.</strong> Payments are processed by Paystack. Amounts agreed with me are negotiable before you pay, so please confirm your quote first.</p>
+</section>
+
+<section class="card" aria-labelledby="pay-title">
+<h2 id="pay-title">Payment details</h2>
+<p>Amounts are in Kenyan shillings (KES).</p>
+<form id="payForm" novalidate>
+<div class="fg"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required></div>
+<div class="row">
+<div class="fg"><label for="email">Email (for your receipt)</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="fg"><label for="phone">Phone / WhatsApp</label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+254..." required></div>
+</div>
+<div class="fg"><label for="service">What are you paying for?</label>
+<select id="service" name="service" required>
+<option value="">Select a service</option>
+<option>Website Development</option><option>SEO Services</option><option>IT Support</option><option>Excel / Office Work</option><option>Tender Preparation</option><option>Business Documentation</option><option>KRA / eCitizen Assistance</option><option>Business Automation</option><option>Monthly Business Support</option><option>Other</option>
+</select></div>
+<div class="fg"><label for="amount">Amount</label>
+<div class="amount"><span>KES</span><input id="amount" name="amount" type="number" inputmode="numeric" min="100" step="1" placeholder="0" required></div>
+<div class="chips" id="chips"><button type="button" class="chip" data-a="1000">1,000</button><button type="button" class="chip" data-a="5000">5,000</button><button type="button" class="chip" data-a="15000">15,000</button><button type="button" class="chip" data-a="30000">30,000</button></div></div>
+<div class="fg"><label for="note">Invoice number or note (optional)</label><textarea id="note" name="note" placeholder="e.g. Invoice 0012, 50% deposit"></textarea></div>
+<button type="submit" class="pay" id="payBtn">Pay with Paystack</button>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<p class="alt" id="alt">Prefer a different way? <a id="altLink" href="#" target="_blank" rel="noopener">Open the Paystack payment page</a></p>
+<p class="note">Your details are used only to process this payment and are handled in line with the Kenya Data Protection Act, 2019.</p>
+</form>
+</section>
+</main>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<script>
+/* ============================================================
+   1) PUT YOUR PAYSTACK DETAILS HERE
+   ============================================================ */
+const CONFIG = {
+  // Paystack dashboard > Settings > API Keys & Webhooks.
+  // Use pk_test_... while testing and pk_live_... when live.
+  // PUBLIC key only. NEVER put your sk_ secret key in this file.
+  PUBLIC_KEY: "pk_test_REPLACE_WITH_YOUR_PUBLIC_KEY",
+
+  CURRENCY: "KES",
+  MIN_AMOUNT: 100,
+
+  // Payment channels shown in the popup.
+  // "mobile_money" = M-Pesa. Remove any channel you have not activated on Paystack.
+  CHANNELS: ["mobile_money", "card", "bank_transfer"],
+
+  // OPTIONAL: a Paystack Payment Page / link (e.g. https://paystack.com/pay/yourname).
+  // If set, a backup link appears under the button.
+  PAYMENT_PAGE_URL: "",
+
+  // OPTIONAL: your own server endpoint that verifies a payment with
+  // GET https://api.paystack.co/transaction/verify/:reference (using your SECRET key on the server).
+  // The page will POST { reference } to it after a successful payment. Leave "" to skip.
+  VERIFY_URL: "",
+
+  // OPTIONAL: where to send the client after success, e.g. "/thank-you.html". Leave "" to stay here.
+  SUCCESS_REDIRECT: ""
+};
+/* ============================================================ */
+
+const $ = id => document.getElementById(id);
+const form = $("payForm"), btn = $("payBtn"), box = $("status");
+
+function say(type, html){ box.className = "status show " + type; box.innerHTML = html; }
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function ref(){ return "NGT-" + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2,6).toUpperCase(); }
+
+if (CONFIG.PAYMENT_PAGE_URL) { $("altLink").href = CONFIG.PAYMENT_PAGE_URL; $("alt").classList.add("show"); }
+
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => {
+  $("amount").value = c.dataset.a;
+  document.querySelectorAll(".chip").forEach(x => x.classList.toggle("on", x === c));
+}));
+$("amount").addEventListener("input", () => document.querySelectorAll(".chip").forEach(x => x.classList.remove("on")));
+
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  const name = $("name").value.trim(), email = $("email").value.trim(), phone = $("phone").value.trim(),
+        service = $("service").value, note = $("note").value.trim(), amount = Math.round(Number($("amount").value));
+
+  if (!name || !email || !phone || !service) return say("err", "Please fill in your name, email, phone and the service you are paying for.");
+  if (!/^\S+@\S+\.\S+$/.test(email)) return say("err", "Enter a valid email address so Paystack can send your receipt.");
+  if (!amount || amount < CONFIG.MIN_AMOUNT) return say("err", "Enter an amount of at least KES " + CONFIG.MIN_AMOUNT.toLocaleString() + ".");
+  if (typeof PaystackPop === "undefined") return say("err", "Paystack could not load. Check your internet connection and refresh the page.");
+  if (CONFIG.PUBLIC_KEY.indexOf("REPLACE") !== -1) return say("err", "Payments are not switched on yet. Add your Paystack public key in CONFIG.PUBLIC_KEY.");
+
+  const reference = ref();
+  btn.disabled = true; btn.textContent = "Opening Paystack…";
+
+  const handler = PaystackPop.setup({
+    key: CONFIG.PUBLIC_KEY,
+    email: email,
+    amount: amount * 100,            // Paystack uses the smallest unit (cents)
+    currency: CONFIG.CURRENCY,
+    ref: reference,
+    channels: CONFIG.CHANNELS,
+    metadata: { custom_fields: [
+      { display_name: "Customer name", variable_name: "customer_name", value: name },
+      { display_name: "Phone", variable_name: "phone", value: phone },
+      { display_name: "Service", variable_name: "service", value: service },
+      { display_name: "Note", variable_name: "note", value: note || "-" }
+    ]},
+    callback: function(response){        // must be a normal function, not async
+      btn.disabled = false; btn.textContent = "Pay with Paystack";
+      onPaid(response.reference || reference, amount);
+    },
+    onClose: function(){
+      btn.disabled = false; btn.textContent = "Pay with Paystack";
+      say("info", "Payment window closed. No money was taken. You can try again when you are ready.");
+    }
+  });
+  handler.openIframe();
+});
+
+function onPaid(reference, amount){
+  say("ok", "<strong>Payment received. Thank you!</strong><br>Reference: <b>" + esc(reference) + "</b> · KES " + amount.toLocaleString() + "<br>A receipt is on its way to your email. Keep this reference for any follow-up.");
+  form.reset();
+  document.querySelectorAll(".chip").forEach(x => x.classList.remove("on"));
+
+  if (CONFIG.VERIFY_URL) {
+    fetch(CONFIG.VERIFY_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ reference: reference }) })
+      .catch(function(){ /* verification is best-effort here; confirm in your Paystack dashboard */ });
+  }
+  if (CONFIG.SUCCESS_REDIRECT) setTimeout(function(){ location.href = CONFIG.SUCCESS_REDIRECT + "?ref=" + encodeURIComponent(reference); }, 2500);
+}
+</script>
+</body>
+</html>
