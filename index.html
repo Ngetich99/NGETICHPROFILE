@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <script src="/app-feel.js"></script>
 <title>Kipkoech Ngetich | Digital &amp; Business Solutions Consultant</title>
+
+<!-- ===== FAVICON: letter "K" (desktop + mobile) ===== -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230B1F3A'/%3E%3Ctext%20x='32'%20y='47'%20font-family='Arial,Helvetica,sans-serif'%20font-size='42'%20font-weight='700'%20text-anchor='middle'%20fill='%23E6C98A'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230B1F3A'/%3E%3Ctext%20x='32'%20y='47'%20font-family='Arial,Helvetica,sans-serif'%20font-size='42'%20font-weight='700'%20text-anchor='middle'%20fill='%23E6C98A'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="mask-icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230B1F3A'/%3E%3Ctext%20x='32'%20y='47'%20font-family='Arial,Helvetica,sans-serif'%20font-size='42'%20font-weight='700'%20text-anchor='middle'%20fill='%23E6C98A'%3EK%3C/text%3E%3C/svg%3E" color="#0B1F3A">
+<!-- ===== /FAVICON ===== -->
+
 <meta name="description" content="Kipkoech Ngetich provides website development, SEO, IT support, Windows and Microsoft Office setup, Excel solutions, tender support, business documentation and digital business services in Kenya. Data protection compliant. View CV (PDF).">
 <meta name="keywords" content="Kipkoech Ngetich, Ngetich, IT consultant Kenya, website developer Kenya, web developer Nairobi, SEO services Kenya, SEO Nairobi, Excel services Kenya, tender preparation Kenya, IT support Nairobi, Windows installation, Microsoft Office installation, Microsoft 365 setup Kenya, Zoho CRM setup Kenya, business support Kenya, data protection consultant Kenya, Kipkoech Ngetich CV, Kipkoech Ngetich resume">
 <meta name="author" content="Kipkoech Ngetich">
@@ -707,6 +714,54 @@ section{padding:60px 0}.quickfacts,.find-me{padding-top:56px}
 .pay-float{position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:999;background:var(--gold);color:#1B1405;font-weight:800;font-size:.92rem;padding:0 22px;min-height:52px;border-radius:30px;display:flex;align-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25)}
 .pay-float:active{transform:scale(.97)}
 @media(max-width:950px){.nav-links .nav-pay{text-align:center;margin-top:12px;border-bottom:none;padding:14px}}
+
+/* ===== MOBILE: menu always visible, no hamburger drawer ===== */
+@media(max-width:950px){
+
+  /* ☰ no longer needed — links are already on screen */
+  .menu-toggle{display:none!important}
+
+  /* header becomes two rows: logo on top, scrollable nav below */
+  header{padding-top:env(safe-area-inset-top)}
+  .nav{flex-wrap:wrap;min-height:0;gap:0;padding:0}
+  .logo{width:100%;justify-content:center;padding:12px 0}
+
+  .nav-links{
+    position:static;right:auto;top:auto;
+    width:100%;height:auto;
+    flex-direction:row;flex-wrap:nowrap;
+    align-items:center;gap:8px;
+    padding:10px 0 12px;
+    border-left:none;border-top:1px solid var(--line);
+    box-shadow:none;background:transparent;
+    overflow-x:auto;overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    transition:none;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+
+  /* every link becomes a tappable pill */
+  .nav-links a{
+    font-size:.82rem;font-weight:600;
+    padding:8px 14px;
+    border:1px solid var(--line);border-radius:999px;
+    white-space:nowrap;flex-shrink:0;
+    color:var(--muted);
+  }
+  .nav-links a:not(.nav-button):not(.nav-cv-view):not(.nav-pay):hover{
+    color:var(--navy);border-color:var(--navy);
+  }
+
+  /* keep the three actions coloured, but as pills */
+  .nav-links .nav-button{margin-top:0;padding:8px 16px;background:var(--navy);color:#fff!important;border-color:var(--navy)}
+  .nav-links .nav-cv-view{margin-top:0;padding:8px 14px;border:1.5px solid var(--navy);border-radius:999px}
+  .nav-links .nav-pay{margin-top:0;padding:8px 16px;background:var(--gold);color:#1B1405!important;border-color:var(--gold)}
+
+  /* header is now taller — push anchor targets down */
+  [id]{scroll-margin-top:118px}
+}
+/* ===== /MOBILE MENU ===== */
 </style>
 </head>
 <body>
