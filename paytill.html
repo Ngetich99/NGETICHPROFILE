@@ -234,52 +234,85 @@ input:disabled{opacity:.6;cursor:not-allowed}
   .mpesa-logo{width:130px;height:36px}
 }
 
-/* ===== DESKTOP: side-by-side cards, no tabs ===== */
+/* ===== DESKTOP: side-by-side, fits the screen ===== */
 @media(min-width:900px){
-  :root{--max:1100px}
+  :root{--max:1080px}
 
-  .wrap{padding:40px 0 72px}
+  /* centre the whole page vertically in the viewport */
+  body{display:flex;flex-direction:column;min-height:100dvh}
 
-  h1{font-size:2.4rem;margin-bottom:10px}
-  .lead{font-size:1rem;max-width:640px;margin-bottom:32px}
+  .topbar{position:static;padding:12px 0}
+  .logo{font-size:.98rem}
+  .logo-mark{width:34px;height:34px;font-size:.8rem}
 
-  /* hide the mobile tab switcher */
+  .wrap{
+    flex:1;
+    display:flex;
+    align-items:center;
+    padding:16px 0 24px;
+  }
+  .wrap .container{width:100%}
+
+  /* compact typography so everything fits one screen */
+  h1{font-size:1.85rem;margin-bottom:4px}
+  .lead{font-size:.9rem;max-width:620px;margin-bottom:20px}
+
+  /* hide mobile tabs, show both panels */
   .tabs{display:none}
-
-  /* show both panels side by side */
   .panels{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:24px;
+    gap:20px;
     align-items:stretch;
   }
   .panel{display:block;animation:none}
 
-  /* equal-height cards, button pushed to bottom */
-  .card{display:flex;flex-direction:column;padding:32px}
+  /* compact card internals */
+  .card,.intl-card{padding:22px 24px}
+
+  .card{display:flex;flex-direction:column}
   .card form{display:flex;flex-direction:column;flex:1}
   .card #payBtn{margin-top:auto}
 
-  /* slightly larger intl padding on desktop */
-  .intl-card{padding:32px}
+  .mpesa-header{padding-bottom:12px;margin-bottom:14px;gap:12px}
+  .mpesa-logo{width:150px;height:42px}
+  .paystack-logo{width:110px;height:34px}
+  .mpesa-meta strong,.intl-meta strong{font-size:.92rem}
+  .mpesa-meta span,.intl-meta span{font-size:.62rem}
 
-  /* topbar gets wider, more breathing room */
-  .topbar{padding:calc(16px + env(safe-area-inset-top)) 0 16px}
-  .logo{font-size:1rem}
-  .logo-mark{width:38px;height:38px;font-size:.86rem}
+  .field{margin-bottom:11px}
+  label{margin-bottom:4px;font-size:.62rem}
+  input,select{
+    min-height:44px;padding:10px 13px;font-size:15px;
+  }
 
-  /* generous spacing in form */
-  .field{margin-bottom:18px}
-  .presets{gap:10px}
-  .preset{padding:14px 8px;font-size:.92rem}
+  .presets{gap:6px;margin-bottom:8px}
+  .preset{min-height:40px;padding:8px 6px;font-size:.82rem}
 
-  .foot{margin-top:40px;font-size:.82rem}
+  .purposes{gap:6px}
+  .purpose-pill{padding:7px 12px;min-height:36px;font-size:.74rem}
+
+  .btn{min-height:48px;padding:12px 18px;font-size:.9rem;margin-top:8px}
+  .status{margin-top:12px;padding:11px 13px;font-size:.82rem}
+
+  .intl-card h2{font-size:1.05rem;margin-bottom:6px}
+  .intl-card p{font-size:.82rem;margin-bottom:14px}
+  .intl-badges{gap:6px;margin-bottom:16px}
+  .intl-badge{padding:5px 9px;font-size:.62rem}
+  .intl-note{font-size:.72rem;margin-top:12px;padding-top:12px}
+
+  .foot{margin-top:16px;font-size:.76rem}
 }
 
-/* ===== large desktop polish ===== */
-@media(min-width:1200px){
-  .wrap{padding:56px 0 88px}
-  .card,.intl-card{padding:36px}
+/* ===== tall desktop: gentle extra breathing room ===== */
+@media(min-width:900px) and (min-height:860px){
+  .card,.intl-card{padding:28px}
+  .wrap{padding:24px 0 32px}
+  h1{font-size:2.05rem}
+  .field{margin-bottom:14px}
+  input,select{min-height:48px;padding:12px 14px}
+  .preset{min-height:44px}
+  .purpose-pill{min-height:40px}
 }
 </style>
 </head>
@@ -313,17 +346,34 @@ input:disabled{opacity:.6;cursor:not-allowed}
       </button>
     </div>
 
-    <!-- ===== PANELS (both visible on desktop) ===== -->
+    <!-- ===== PANELS ===== -->
     <div class="panels">
 
       <!-- M-PESA -->
       <div class="panel active" id="panel-mpesa" role="tabpanel" aria-labelledby="tab-mpesa">
         <div class="card">
           <div class="mpesa-header">
+
+            <!--
+              M-PESA LOGO
+              ─────────────────────────────────────────────────────────────
+              Currently an inline SVG (crisp, no file needed, no network request).
+
+              To use an image file instead:
+              1) Upload your logo to the repo at:  /images/mpesa-logo.svg
+                 (or .png — use a transparent background, ~400px wide for retina)
+              2) Replace this entire <svg>…</svg> block with:
+
+                   <img class="mpesa-logo" src="/images/mpesa-logo.svg"
+                        alt="M-Pesa" width="150" height="42">
+
+              The class .mpesa-logo is already sized correctly for mobile and desktop.
+            -->
             <svg class="mpesa-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" width="190" height="53" role="img" aria-label="M-Pesa">
               <rect width="260" height="72" rx="16" fill="#00A950"/>
               <text x="130" y="49" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="900" fill="#ffffff" letter-spacing="-1">M-PESA</text>
             </svg>
+
             <div class="mpesa-meta">
               <strong>Safaricom</strong>
               <span>Lipa na M-Pesa</span>
@@ -377,11 +427,22 @@ input:disabled{opacity:.6;cursor:not-allowed}
       <div class="panel" id="panel-intl" role="tabpanel" aria-labelledby="tab-intl">
         <div class="intl-card">
           <div class="intl-header">
+
+            <!--
+              PAYSTACK LOGO
+              ─────────────────────────────────────────────────────────────
+              Same idea as M-Pesa: inline SVG now, or drop a file at
+              /images/paystack-logo.svg and replace this <svg>…</svg> with:
+
+                <img class="paystack-logo" src="/images/paystack-logo.svg"
+                     alt="Paystack" width="110" height="34">
+            -->
             <svg class="paystack-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 40" width="130" height="37" role="img" aria-label="Paystack">
               <rect width="40" height="40" rx="9" fill="#0BA4DB"/>
               <text x="20" y="28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="#ffffff">P</text>
               <text x="50" y="27" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#ffffff">paystack</text>
             </svg>
+
             <div class="intl-meta">
               <strong>Paystack</strong>
               <span>Secure card checkout</span>
