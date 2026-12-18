@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pay Kipkoech Ngetich</title>
+  <style>
+    body { font-family: Inter, sans-serif; background: #F6F8FB; padding: 24px; }
+    .card { max-width: 480px; margin: 40px auto; background: #fff; border-radius: 14px; padding: 28px; }
+    h1 { color: #0B1F3A; }
+    label { display: block; font-size: 0.72rem; text-transform: uppercase; margin-top: 14px; font-weight: 600; }
+    input, select { width: 100%; padding: 13px 14px; border: 1.5px solid #E2E8F0; border-radius: 8px; font-size: 16px; }
+    button { width: 100%; margin-top: 20px; padding: 14px; background: #0B1F3A; color: #fff; border: 0; border-radius: 8px; font-weight: 700; cursor: pointer; }
+    #status { margin-top: 16px; padding: 12px; border-radius: 8px; display: none; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>Pay Kipkoech Ngetich</h1>
+  <p>Enter your details to receive an M-Pesa payment prompt on your phone.</p>
+
+  <form id="payForm">
+    <label for="phone">M-Pesa Phone Number</label>
+    <input id="phone" name="phone" type="tel" placeholder="07XX XXX XXX" required>
+
+    <label for="amount">Amount (KES)</label>
+    <input id="amount" name="amount" type="number" min="1" value="1" required>
+
+    <button type="submit" id="payBtn">Send M-Pesa Prompt →</button>
+    <div id="status"></div>
+  </form>
+</div>
+
+<script>
+  // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzdKAbecBj8zQOIIguFN9RpnWOU7oyanVKpqtKocf2kundliPSOCWQPmGqjtblt1yzL/exec';
+
+  const form = document.getElementById('payForm');
+  const btn = document.getElementById('payBtn');
+  const statusDiv = document.getElementById('status');
+
+  function showStatus(msg, type) {
+    statusDiv.textContent = msg;
+    statusDiv.className = type;
+    statusDiv.style.display = 'block';
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    showStatus('Sending prompt to your phone...', 'info');
+
+    const phone = form.phone.value.trim();
+    const amount = form.amount.value;
+
+    // Format phone number to 254XXXXXXXXX as required by Daraja[reference:6]
+    let formattedPhone = phone;
+    if (phone.startsWith('0')) formattedPhone = '254' + phone.substring(1);
+    if (phone.startsWith('7')) formattedPhone = '254' + phone;
+    if (phone.startsWith('1')) formattedPhone = '254' + phone;
+
+    try {
+      const response = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        body: JSON.stringify({ phone: formattedPhone, amount: amount }),
+        headers: { 'Content-Type': 'text/plain' } // Apps Script requires text/plain to avoid CORS issues
+      });
+
+      const data = await response.json();
+
+      if (data.ResponseCode === '0') {
+        showStatus('Check your phone and enter your M-Pesa PIN to complete the payment.', 'ok');
+      } else {
+        showStatus('Failed to send prompt. Error: ' + (data.errorMessage || 'Unknown error'), 'err');
+      }
+    } catch (error) {
+      showStatus('Network error. Please try again.', 'err');
+    }
+    btn.disabled = false;
+  });
+</script>
+</body>
+</html>
