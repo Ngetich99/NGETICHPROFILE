@@ -1,83 +1,356 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pay Kipkoech Ngetich</title>
-  <style>
-    body { font-family: Inter, sans-serif; background: #F6F8FB; padding: 24px; }
-    .card { max-width: 480px; margin: 40px auto; background: #fff; border-radius: 14px; padding: 28px; }
-    h1 { color: #0B1F3A; }
-    label { display: block; font-size: 0.72rem; text-transform: uppercase; margin-top: 14px; font-weight: 600; }
-    input, select { width: 100%; padding: 13px 14px; border: 1.5px solid #E2E8F0; border-radius: 8px; font-size: 16px; }
-    button { width: 100%; margin-top: 20px; padding: 14px; background: #0B1F3A; color: #fff; border: 0; border-radius: 8px; font-weight: 700; cursor: pointer; }
-    #status { margin-top: 16px; padding: 12px; border-radius: 8px; display: none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script src="/app-feel.js"></script>
+<title>Pay Kipkoech Ngetich | M-Pesa &amp; Card</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='14'%20fill='%230B1F3A'/%3E%3Ctext%20x='32'%20y='47'%20font-family='Arial,Helvetica,sans-serif'%20font-size='42'%20font-weight='700'%20text-anchor='middle'%20fill='%23E6C98A'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B1F3A;--navy2:#12305A;--blue:#1E4FD8;--gold:#C09A4B;--ink:#0F172A;--muted:#475569;--muted-2:#64748B;--bg:#F6F8FB;--alt:#EEF2F7;--line:#E2E8F0;--radius:14px;--head:"Manrope",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif;--green:#0FA968;--red:#DC2626}
+*{margin:0;padding:0;box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;padding-bottom:env(safe-area-inset-bottom)}
+a{text-decoration:none;color:inherit}
+button,input,select{font-family:inherit}
+
+/* header */
+.topbar{background:#fff;border-bottom:1px solid var(--line);padding:14px 0}
+.topbar .container{width:min(720px,92%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:700;color:var(--navy);font-size:.95rem}
+.logo-mark{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#E6C98A;display:grid;place-items:center;font-weight:800;font-size:.78rem;border-bottom:3px solid var(--gold)}
+.back-link{font-size:.84rem;color:var(--muted);font-weight:600}
+.back-link:hover{color:var(--navy)}
+
+/* layout */
+.container{width:min(720px,92%);margin:auto}
+.wrap{padding:40px 0 60px}
+h1{font-family:var(--head);font-weight:800;color:var(--navy);font-size:clamp(1.7rem,3.5vw,2.3rem);line-height:1.15;margin-bottom:8px}
+.lead{color:var(--muted);margin-bottom:28px;font-size:.95rem;max-width:520px}
+
+/* card */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:0 10px 30px rgba(11,31,58,.05)}
+.card+.card{margin-top:20px}
+
+/* m-pesa brand strip */
+.mpesa-tag{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);border:1.5px solid var(--green);padding:6px 12px;border-radius:6px;margin-bottom:20px}
+.mpesa-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+
+/* form */
+.field{margin-bottom:16px}
+label{display:block;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+input,select{width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;padding:13px 14px;font-size:16px;outline:none;min-height:48px;transition:.15s}
+input:focus,select:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(30,79,216,.12)}
+input:disabled,select:disabled{opacity:.6;cursor:not-allowed}
+
+/* amount presets */
+.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.preset{background:var(--bg);border:1.5px solid var(--line);border-radius:8px;padding:11px 6px;font-size:.85rem;font-weight:700;color:var(--navy);cursor:pointer;text-align:center;transition:.15s}
+.preset:hover{border-color:var(--navy)}
+.preset.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.preset small{display:block;font-size:.62rem;font-weight:500;opacity:.75;margin-top:2px}
+
+/* purpose pills */
+.purposes{display:flex;flex-wrap:wrap;gap:8px}
+.purpose-pill{background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.78rem;color:var(--muted);cursor:pointer;transition:.15s}
+.purpose-pill:hover{border-color:var(--navy);color:var(--navy)}
+.purpose-pill.active{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* button */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px 20px;min-height:50px;border-radius:8px;font-weight:700;font-size:.95rem;border:1.5px solid transparent;cursor:pointer;transition:.2s;margin-top:8px}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-primary:hover{background:var(--blue)}
+.btn-primary:disabled{background:var(--muted-2);cursor:not-allowed;transform:none}
+.btn-paystack{background:#0BA4DB;color:#fff;border-color:#0BA4DB}
+.btn-paystack:hover{background:#0892c4;border-color:#0892c4}
+
+/* status */
+.status{margin-top:18px;padding:14px 16px;border-radius:10px;font-size:.88rem;display:none;line-height:1.5}
+.status.show{display:block}
+.status.info{background:var(--bg);color:var(--navy);border-left:4px solid var(--gold)}
+.status.ok{background:#ECFDF5;color:#065F46;border-left:4px solid var(--green)}
+.status.err{background:#FEF2F2;color:#991B1B;border-left:4px solid var(--red)}
+.status strong{display:block;margin-bottom:4px;font-family:var(--head)}
+.status .receipt{display:inline-block;margin-top:8px;font-family:monospace;background:#fff;padding:6px 10px;border-radius:6px;border:1px solid var(--green);font-size:.82rem;color:var(--green);font-weight:700}
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* divider */
+.divider{display:flex;align-items:center;gap:14px;margin:26px 0;color:var(--muted-2);font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* international card */
+.intl-card{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:var(--radius);padding:32px;position:relative;overflow:hidden}
+.intl-card::before{content:"";position:absolute;right:-80px;top:-80px;width:280px;height:280px;border-radius:50%;border:40px solid rgba(255,255,255,.05)}
+.intl-card h2{font-family:var(--head);color:#fff;font-size:1.3rem;font-weight:800;margin-bottom:8px;position:relative}
+.intl-card p{color:#CBD5E1;font-size:.9rem;margin-bottom:16px;position:relative}
+.intl-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px;position:relative}
+.intl-badge{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#E6C98A;border:1px solid rgba(230,201,138,.5);padding:5px 10px;border-radius:5px}
+.intl-card .btn{position:relative;margin-top:0}
+
+/* footer */
+.foot{margin-top:36px;text-align:center;color:var(--muted-2);font-size:.78rem}
+.foot a{color:var(--navy);font-weight:600}
+
+/* responsive */
+@media(max-width:560px){
+  .wrap{padding:28px 0 48px}
+  .card,.intl-card{padding:22px}
+  .presets{grid-template-columns:repeat(3,1fr)}
+  .presets .preset:nth-child(4){grid-column:span 3}
+}
+</style>
 </head>
 <body>
-<div class="card">
-  <h1>Pay Kipkoech Ngetich</h1>
-  <p>Enter your details to receive an M-Pesa payment prompt on your phone.</p>
 
-  <form id="payForm">
-    <label for="phone">M-Pesa Phone Number</label>
-    <input id="phone" name="phone" type="tel" placeholder="07XX XXX XXX" required>
+<div class="topbar">
+  <div class="container">
+    <a href="/" class="logo">
+      <span class="logo-mark">KN</span>
+      <span>Kipkoech Ngetich</span>
+    </a>
+    <a href="/" class="back-link">← Back to site</a>
+  </div>
+</div>
 
-    <label for="amount">Amount (KES)</label>
-    <input id="amount" name="amount" type="number" min="1" value="1" required>
+<div class="wrap">
+  <div class="container">
 
-    <button type="submit" id="payBtn">Send M-Pesa Prompt →</button>
-    <div id="status"></div>
-  </form>
+    <h1>Pay Kipkoech Ngetich</h1>
+    <p class="lead">Choose how you want to pay. M-Pesa prompts your phone directly. For card or international payments, use Paystack below.</p>
+
+    <!-- ================= M-PESA ================= -->
+    <div class="card" id="mpesaCard">
+      <div class="mpesa-tag">M-Pesa · Safaricom</div>
+
+      <form id="payForm" novalidate>
+        <div class="field">
+          <label>Amount (KES)</label>
+          <div class="presets" id="presets">
+            <button type="button" class="preset" data-amount="500">500</button>
+            <button type="button" class="preset" data-amount="1000">1,000</button>
+            <button type="button" class="preset" data-amount="2500">2,500</button>
+            <button type="button" class="preset" data-amount="5000">5,000</button>
+          </div>
+          <input id="amount" name="amount" type="number" min="1" step="1" value="1000" inputmode="numeric" required>
+        </div>
+
+        <div class="field">
+          <label>What's this for?</label>
+          <div class="purposes" id="purposes">
+            <button type="button" class="purpose-pill active" data-purpose="Website deposit">Website deposit</button>
+            <button type="button" class="purpose-pill" data-purpose="Website balance">Website balance</button>
+            <button type="button" class="purpose-pill" data-purpose="IT / Office support">IT / Office support</button>
+            <button type="button" class="purpose-pill" data-purpose="Tender support">Tender support</button>
+            <button type="button" class="purpose-pill" data-purpose="Monthly retainer">Monthly retainer</button>
+            <button type="button" class="purpose-pill" data-purpose="Other">Other</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phone">M-Pesa phone number</label>
+          <input id="phone" name="phone" type="tel" placeholder="07XX XXX XXX" autocomplete="tel" inputmode="tel" required>
+        </div>
+
+        <div class="field">
+          <label for="name">Your name <span style="text-transform:none;font-weight:400;opacity:.7">(for the receipt)</span></label>
+          <input id="name" name="name" type="text" autocomplete="name" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="payBtn">
+          Send M-Pesa prompt →
+        </button>
+
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+
+    <!-- ================= INTERNATIONAL ================= -->
+    <div class="divider">Or pay from outside Kenya</div>
+
+    <div class="intl-card">
+      <h2>Pay by card or international transfer</h2>
+      <p>For clients outside Kenya, or if you'd rather use a debit/credit card. Processed securely by Paystack — your card details never touch this site.</p>
+      <div class="intl-badges">
+        <span class="intl-badge">Card</span>
+        <span class="intl-badge">Bank transfer</span>
+        <span class="intl-badge">Apple Pay</span>
+        <span class="intl-badge">Google Pay</span>
+      </div>
+      <a href="PAYSTACK_URL" target="_blank" rel="noopener" class="btn btn-paystack" id="paystackBtn">
+        Continue to secure checkout →
+      </a>
+    </div>
+
+    <p class="foot">Questions about a payment? <a href="https://wa.me/254714502501" target="_blank" rel="noopener">WhatsApp me</a> or email <a href="mailto:kipkoechngetich20@gmail.com">kipkoechngetich20@gmail.com</a>.</p>
+
+  </div>
 </div>
 
 <script>
-  // PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE
-  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzdKAbecBj8zQOIIguFN9RpnWOU7oyanVKpqtKocf2kundliPSOCWQPmGqjtblt1yzL/exec';
+// ============================================================
+// CONFIG — replace these two values
+// ============================================================
+const APPS_SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+const PAYSTACK_URL    = 'PASTE_YOUR_PAYSTACK_PAYMENT_PAGE_URL_HERE';
 
-  const form = document.getElementById('payForm');
-  const btn = document.getElementById('payBtn');
-  const statusDiv = document.getElementById('status');
+// ============================================================
+// UI wiring
+// ============================================================
+const form    = document.getElementById('payForm');
+const btn     = document.getElementById('payBtn');
+const statusEl= document.getElementById('status');
+const phoneIn = document.getElementById('phone');
+const amountIn= document.getElementById('amount');
+const nameIn  = document.getElementById('name');
 
-  function showStatus(msg, type) {
-    statusDiv.textContent = msg;
-    statusDiv.className = type;
-    statusDiv.style.display = 'block';
+let selectedPurpose = 'Website deposit';
+
+// amount presets
+document.querySelectorAll('#presets .preset').forEach(p => {
+  p.addEventListener('click', () => {
+    amountIn.value = p.dataset.amount;
+    document.querySelectorAll('#presets .preset').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+  });
+});
+amountIn.addEventListener('input', () => {
+  document.querySelectorAll('#presets .preset').forEach(x => x.classList.remove('active'));
+});
+
+// purpose pills
+document.querySelectorAll('#purposes .purpose-pill').forEach(p => {
+  p.addEventListener('click', () => {
+    selectedPurpose = p.dataset.purpose;
+    document.querySelectorAll('#purposes .purpose-pill').forEach(x => x.classList.remove('active'));
+    p.classList.add('active');
+  });
+});
+
+// phone normalizer (mirrors the Apps Script logic)
+function normalizePhone(raw) {
+  const d = String(raw).replace(/\D/g, '');
+  if (d.startsWith('254')) return d;
+  if (d.startsWith('0'))   return '254' + d.slice(1);
+  if (d.startsWith('7') || d.startsWith('1')) return '254' + d;
+  return d;
+}
+
+function isValidKenyanPhone(p) {
+  return /^254(7\d{8}|1\d{8})$/.test(p);
+}
+
+function setStatus(kind, html) {
+  statusEl.className = 'status show ' + kind;
+  statusEl.innerHTML = html;
+}
+
+function clearStatus() {
+  statusEl.className = 'status';
+  statusEl.innerHTML = '';
+}
+
+// ============================================================
+// Submit → initiate STK Push
+// ============================================================
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearStatus();
+
+  const phoneRaw = phoneIn.value.trim();
+  const phone    = normalizePhone(phoneRaw);
+  const amount   = Number(amountIn.value);
+  const name     = nameIn.value.trim();
+
+  if (!isValidKenyanPhone(phone)) {
+    setStatus('err', '<strong>Check the phone number</strong>Enter a valid Safaricom number, e.g. 0712 345 678.');
+    phoneIn.focus();
+    return;
+  }
+  if (!amount || amount < 1) {
+    setStatus('err', '<strong>Enter an amount</strong>Minimum is KES 1.');
+    amountIn.focus();
+    return;
+  }
+  if (!name) {
+    setStatus('err', '<strong>Add your name</strong>So I know who to thank.');
+    nameIn.focus();
+    return;
   }
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    btn.disabled = true;
-    showStatus('Sending prompt to your phone...', 'info');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Sending prompt…';
+  setStatus('info', '<strong>Sending prompt to your phone…</strong>One moment.');
 
-    const phone = form.phone.value.trim();
-    const amount = form.amount.value;
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // avoid CORS preflight
+      body: JSON.stringify({ phone, amount, purpose: selectedPurpose, name })
+    });
 
-    // Format phone number to 254XXXXXXXXX as required by Daraja[reference:6]
-    let formattedPhone = phone;
-    if (phone.startsWith('0')) formattedPhone = '254' + phone.substring(1);
-    if (phone.startsWith('7')) formattedPhone = '254' + phone;
-    if (phone.startsWith('1')) formattedPhone = '254' + phone;
+    const data = await res.json();
 
-    try {
-      const response = await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        body: JSON.stringify({ phone: formattedPhone, amount: amount }),
-        headers: { 'Content-Type': 'text/plain' } // Apps Script requires text/plain to avoid CORS issues
-      });
-
-      const data = await response.json();
-
-      if (data.ResponseCode === '0') {
-        showStatus('Check your phone and enter your M-Pesa PIN to complete the payment.', 'ok');
-      } else {
-        showStatus('Failed to send prompt. Error: ' + (data.errorMessage || 'Unknown error'), 'err');
-      }
-    } catch (error) {
-      showStatus('Network error. Please try again.', 'err');
+    if (data.error) {
+      setStatus('err', `<strong>Couldn't start payment</strong>${data.error}`);
+      btn.disabled = false;
+      btn.innerHTML = 'Send M-Pesa prompt →';
+      return;
     }
+
+    const checkoutId = data.checkoutRequestId;
+    setStatus('info', '<strong>Check your phone 📱</strong>Enter your M-Pesa PIN to complete the payment. The prompt expires in ~60 seconds.');
+
+    btn.innerHTML = '<span class="spinner"></span>Waiting for PIN…';
+
+    // Poll status every 3 seconds for up to 90 seconds
+    const start = Date.now();
+    const poll = setInterval(async () => {
+      if (Date.now() - start > 90000) {
+        clearInterval(poll);
+        setStatus('err', '<strong>Timed out</strong>If you entered the PIN, check your M-Pesa messages. Otherwise try again.');
+        btn.disabled = false;
+        btn.innerHTML = 'Send M-Pesa prompt →';
+        return;
+      }
+      try {
+        const r = await fetch(`${APPS_SCRIPT_URL}?action=status&id=${encodeURIComponent(checkoutId)}`);
+        const s = await r.json();
+        if (s.status === 'success') {
+          clearInterval(poll);
+          setStatus('ok',
+            `<strong>Payment received — thank you! ✅</strong>
+             I'll be in touch shortly.<br>
+             <span class="receipt">${s.receipt || 'Receipt pending'}</span>`
+          );
+          btn.disabled = false;
+          btn.innerHTML = 'Send another payment →';
+          form.reset();
+          amountIn.value = '1000';
+        } else if (s.status === 'failed') {
+          clearInterval(poll);
+          setStatus('err', `<strong>Payment failed</strong>${s.reason || 'Please try again.'}`);
+          btn.disabled = false;
+          btn.innerHTML = 'Send M-Pesa prompt →';
+        }
+      } catch (err) {
+        // keep polling on transient errors
+      }
+    }, 3000);
+
+  } catch (err) {
+    setStatus('err', '<strong>Network error</strong>Please check your connection and try again.');
     btn.disabled = false;
-  });
+    btn.innerHTML = 'Send M-Pesa prompt →';
+  }
+});
+
+// Paystack link
+document.getElementById('paystackBtn').href = PAYSTACK_URL || '#';
 </script>
+
 </body>
 </html>
