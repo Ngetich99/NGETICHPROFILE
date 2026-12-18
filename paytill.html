@@ -12,7 +12,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* M-Pesa channel */
   --green:#00A950;
   --green-dark:#00843D;
   --green-deep:#006B31;
@@ -20,14 +19,12 @@
   --green-tint:#F2FBF6;
   --green-accent:#FFB81C;
 
-  /* Paystack channel */
   --pay-dark:#011B33;
   --pay-dark-2:#0A2A47;
   --pay-blue:#0BA4DB;
   --pay-blue-hover:#0892c4;
   --pay-light:#E6F6FC;
 
-  /* neutrals */
   --ink:#0F172A;
   --muted:#475569;
   --muted-2:#64748B;
@@ -54,7 +51,6 @@ a{text-decoration:none;color:inherit}
 button,input,select{font-family:inherit}
 button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 
-/* ===== sticky app-style topbar ===== */
 .topbar{
   position:sticky;top:0;z-index:100;
   background:rgba(255,255,255,.92);
@@ -72,13 +68,11 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .back-link{font-size:.84rem;color:var(--muted);font-weight:600;padding:8px 4px}
 .back-link:hover{color:var(--green-dark)}
 
-/* ===== layout ===== */
 .container{width:min(var(--max),92%);margin:auto}
 .wrap{padding:24px 0 calc(48px + env(safe-area-inset-bottom))}
 h1{font-family:var(--head);font-weight:800;color:var(--green-deep);font-size:clamp(1.55rem,3.5vw,2.4rem);line-height:1.15;margin-bottom:6px}
 .lead{color:var(--muted);margin-bottom:20px;font-size:.9rem;max-width:520px}
 
-/* ===== segmented tabs (mobile only) ===== */
 .tabs{
   display:grid;grid-template-columns:1fr 1fr;gap:4px;
   padding:5px;background:#fff;border:1px solid var(--line);
@@ -98,13 +92,11 @@ h1{font-family:var(--head);font-weight:800;color:var(--green-deep);font-size:cla
 .tab.active[data-tab="mpesa"]{background:var(--green);color:#fff;box-shadow:0 6px 16px rgba(0,169,80,.32)}
 .tab.active[data-tab="intl"]{background:var(--pay-dark);color:#fff;box-shadow:0 6px 16px rgba(1,27,51,.32)}
 
-/* ===== panels ===== */
 .panel{display:none}
 .panel.active{display:block;animation:fadeUp .28s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.panel.active{animation:none}}
 
-/* ===== M-PESA card (green) ===== */
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:0 10px 30px rgba(0,107,49,.06)}
 
 .mpesa-header{display:flex;align-items:center;gap:16px;padding-bottom:18px;margin-bottom:20px;border-bottom:1px dashed var(--line-strong)}
@@ -123,7 +115,6 @@ input,select{
 input:focus,select:focus{border-color:var(--green);background:#fff;box-shadow:0 0 0 3px rgba(0,169,80,.15)}
 input:disabled{opacity:.6;cursor:not-allowed}
 
-/* amount presets */
 .presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
 .preset{
   background:var(--green-tint);border:1.5px solid var(--line);
@@ -134,7 +125,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .preset:active{transform:scale(.96)}
 .preset.active{background:var(--green);border-color:var(--green);color:#fff}
 
-/* purpose pills */
 .purposes{display:flex;flex-wrap:wrap;gap:8px}
 .purpose-pill{
   background:var(--green-tint);border:1.5px solid var(--line);
@@ -145,7 +135,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .purpose-pill:active{transform:scale(.96)}
 .purpose-pill.active{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
 
-/* buttons */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   width:100%;padding:15px 20px;min-height:54px;border-radius:12px;
@@ -158,7 +147,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .btn-primary:hover{background:var(--green-dark)}
 .btn-primary:disabled{background:var(--muted-2);cursor:not-allowed;box-shadow:none;transform:none}
 
-/* status */
 .status{margin-top:16px;padding:14px 16px;border-radius:12px;font-size:.86rem;display:none;line-height:1.5}
 .status.show{display:block;animation:fadeUp .25s ease}
 .status.info{background:var(--green-light);color:var(--green-deep);border-left:4px solid var(--green)}
@@ -169,7 +157,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
 .spinner{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-top-color:transparent;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:6px}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-/* ===== INTERNATIONAL card (Paystack dark blue) ===== */
 .intl-card{
   background:linear-gradient(150deg,var(--pay-dark),var(--pay-dark-2));
   color:#fff;border-radius:var(--radius);
@@ -211,12 +198,10 @@ input:disabled{opacity:.6;cursor:not-allowed}
 }
 .intl-note svg{vertical-align:-2px;margin-right:4px}
 
-/* ===== footer ===== */
 .foot{margin-top:28px;text-align:center;color:var(--muted-2);font-size:.76rem;line-height:1.7}
 .foot a{color:var(--green-dark);font-weight:700}
 .foot a:hover{color:var(--green)}
 
-/* ===== responsive: small phones ===== */
 @media(max-width:560px){
   .wrap{padding:18px 0 calc(40px + env(safe-area-inset-bottom))}
   .card,.intl-card{padding:20px}
@@ -234,11 +219,9 @@ input:disabled{opacity:.6;cursor:not-allowed}
   .mpesa-logo{width:130px;height:36px}
 }
 
-/* ===== DESKTOP: side-by-side, fits the screen ===== */
 @media(min-width:900px){
   :root{--max:1080px}
 
-  /* centre the whole page vertically in the viewport */
   body{display:flex;flex-direction:column;min-height:100dvh}
 
   .topbar{position:static;padding:12px 0}
@@ -253,11 +236,9 @@ input:disabled{opacity:.6;cursor:not-allowed}
   }
   .wrap .container{width:100%}
 
-  /* compact typography so everything fits one screen */
   h1{font-size:1.85rem;margin-bottom:4px}
   .lead{font-size:.9rem;max-width:620px;margin-bottom:20px}
 
-  /* hide mobile tabs, show both panels */
   .tabs{display:none}
   .panels{
     display:grid;
@@ -267,7 +248,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
   }
   .panel{display:block;animation:none}
 
-  /* compact card internals */
   .card,.intl-card{padding:22px 24px}
 
   .card{display:flex;flex-direction:column}
@@ -304,7 +284,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
   .foot{margin-top:16px;font-size:.76rem}
 }
 
-/* ===== tall desktop: gentle extra breathing room ===== */
 @media(min-width:900px) and (min-height:860px){
   .card,.intl-card{padding:28px}
   .wrap{padding:24px 0 32px}
@@ -334,7 +313,6 @@ input:disabled{opacity:.6;cursor:not-allowed}
     <h1>Pay Kipkoech Ngetich</h1>
     <p class="lead">Pick a payment method. M-Pesa sends a prompt straight to your phone. Card / international uses Paystack's secure checkout.</p>
 
-    <!-- ===== TABS (mobile only) ===== -->
     <div class="tabs" role="tablist" aria-label="Payment method">
       <button class="tab active" data-tab="mpesa" role="tab" aria-selected="true" aria-controls="panel-mpesa" id="tab-mpesa">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
@@ -346,34 +324,13 @@ input:disabled{opacity:.6;cursor:not-allowed}
       </button>
     </div>
 
-    <!-- ===== PANELS ===== -->
     <div class="panels">
 
-      <!-- M-PESA -->
+      <!-- ================= M-PESA ================= -->
       <div class="panel active" id="panel-mpesa" role="tabpanel" aria-labelledby="tab-mpesa">
         <div class="card">
           <div class="mpesa-header">
-
-            <!--
-              M-PESA LOGO
-              ─────────────────────────────────────────────────────────────
-              Currently an inline SVG (crisp, no file needed, no network request).
-
-              To use an image file instead:
-              1) Upload your logo to the repo at:  /images/mpesa-logo.svg
-                 (or .png — use a transparent background, ~400px wide for retina)
-              2) Replace this entire <svg>…</svg> block with:
-
-                   <img class="mpesa-logo" src="/images/mpesa-logo.svg"
-                        alt="M-Pesa" width="150" height="42">
-
-              The class .mpesa-logo is already sized correctly for mobile and desktop.
-            -->
-            <svg class="mpesa-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 72" width="190" height="53" role="img" aria-label="M-Pesa">
-              <rect width="260" height="72" rx="16" fill="#00A950"/>
-              <text x="130" y="49" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="900" fill="#ffffff" letter-spacing="-1">M-PESA</text>
-            </svg>
-
+            <img class="mpesa-logo" src="/images/mpesa-logo.svg" alt="M-Pesa" width="190" height="53">
             <div class="mpesa-meta">
               <strong>Safaricom</strong>
               <span>Lipa na M-Pesa</span>
@@ -423,26 +380,11 @@ input:disabled{opacity:.6;cursor:not-allowed}
         </div>
       </div>
 
-      <!-- INTERNATIONAL -->
+      <!-- ================= INTERNATIONAL ================= -->
       <div class="panel" id="panel-intl" role="tabpanel" aria-labelledby="tab-intl">
         <div class="intl-card">
           <div class="intl-header">
-
-            <!--
-              PAYSTACK LOGO
-              ─────────────────────────────────────────────────────────────
-              Same idea as M-Pesa: inline SVG now, or drop a file at
-              /images/paystack-logo.svg and replace this <svg>…</svg> with:
-
-                <img class="paystack-logo" src="/images/paystack-logo.svg"
-                     alt="Paystack" width="110" height="34">
-            -->
-            <svg class="paystack-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 40" width="130" height="37" role="img" aria-label="Paystack">
-              <rect width="40" height="40" rx="9" fill="#0BA4DB"/>
-              <text x="20" y="28" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="900" fill="#ffffff">P</text>
-              <text x="50" y="27" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#ffffff">paystack</text>
-            </svg>
-
+            <img class="paystack-logo" src="/images/paystack-logo.svg" alt="Paystack" width="130" height="37">
             <div class="intl-meta">
               <strong>Paystack</strong>
               <span>Secure card checkout</span>
@@ -473,7 +415,7 @@ input:disabled{opacity:.6;cursor:not-allowed}
         </div>
       </div>
 
-    </div><!-- /.panels -->
+    </div>
 
     <p class="foot">Questions about a payment? <a href="https://wa.me/254714502501" target="_blank" rel="noopener">WhatsApp me</a> or email <a href="mailto:kipkoechngetich20@gmail.com">kipkoechngetich20@gmail.com</a>.</p>
 
@@ -481,15 +423,9 @@ input:disabled{opacity:.6;cursor:not-allowed}
 </div>
 
 <script>
-// ============================================================
-// CONFIG
-// ============================================================
 const APPS_SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
 const PAYSTACK_URL    = 'https://paystack.shop/pay/8251s72aws';
 
-// ============================================================
-// TABS (mobile only — hidden via CSS on desktop)
-// ============================================================
 const tabs   = document.querySelectorAll('.tab');
 const panels = document.querySelectorAll('.panel');
 
@@ -510,9 +446,6 @@ function switchTab(name) {
 
 tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
 
-// ============================================================
-// M-PESA FORM
-// ============================================================
 const form    = document.getElementById('payForm');
 const btn     = document.getElementById('payBtn');
 const statusEl= document.getElementById('status');
